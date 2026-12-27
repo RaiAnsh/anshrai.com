@@ -1,92 +1,48 @@
 import "./globals.css";
 import Script from "next/script";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
-import SmoothScroll from "../components/SmoothScroll";
+import { Besley, Radio_Canada_Big } from "next/font/google";
+import { site } from "../data/profile";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-ui",
-  display: "swap",
-});
+const display = Besley({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Radio_Canada_Big({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
 
 export const metadata = {
-  metadataBase: new URL("https://anshrai.com"),
-  title: {
-    default: "Ansh Rai — Developer & CS Student",
-    template: "%s | Ansh Rai",
-  },
-  description:
-    "Ansh Rai is a CS student at Toronto Metropolitan University targeting database developer and data analyst roles. Full-stack developer with experience in React, Next.js, PostgreSQL, and Python.",
-  keywords: [
-    "Ansh Rai",
-    "CS student Toronto",
-    "database developer",
-    "data analyst",
-    "full stack developer",
-    "React developer",
-    "Next.js developer",
-    "PostgreSQL",
-    "Toronto Metropolitan University",
-    "TMU",
-  ],
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: "%s | Ansh Rai" },
+  description: site.description,
   openGraph: {
-    siteName: "Ansh Rai",
+    siteName: site.name,
     locale: "en_CA",
     type: "website",
-    title: "Ansh Rai — Developer & CS Student",
-    description:
-      "CS student at TMU. Full-stack developer targeting database developer and data analyst roles.",
+    title: site.title,
+    description: site.description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Ansh Rai — Developer & CS Student",
-    description:
-      "CS student at TMU. Full-stack developer targeting database developer and data analyst roles.",
-  },
-  alternates: {
-    canonical: "https://anshrai.com",
-  },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  alternates: { canonical: site.url },
   other: {
     "google-site-verification": "R3wg1oa6FFzf-4UIi1YPTLB9wj983PMVggXiSxL0SRs",
-    "geo.region": "CA-ON",
-    "geo.placename": "Toronto, Ontario",
-    "geo.position": "43.6532;-79.3832",
-    ICBM: "43.6532, -79.3832",
   },
 };
+
+export const viewport = { themeColor: "#e6ebef" };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://anshrai.com/#person",
-  name: "Ansh Rai",
-  url: "https://anshrai.com",
-  sameAs: [
-    "https://www.linkedin.com/in/raiansh/",
-    "https://github.com/RaiAnsh",
-  ],
-  jobTitle: "Software Developer",
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Toronto Metropolitan University",
-  },
+  "@id": `${site.url}/#person`,
+  name: site.name,
+  url: site.url,
+  sameAs: [site.linkedin, site.github],
+  jobTitle: "IT Operations Intern",
+  worksFor: { "@type": "Organization", name: "Alpha Healthcare" },
+  affiliation: { "@type": "CollegeOrUniversity", name: "Toronto Metropolitan University" },
   knowsAbout: [
-    "Database Development",
-    "Data Analysis",
-    "Full-Stack Development",
-    "Next.js",
-    "React",
-    "PostgreSQL",
-    "Python",
-    "SQL",
+    "Cybersecurity compliance",
+    "Governance, risk and compliance",
+    "Access control",
+    "Risk assessment",
+    "IT project coordination",
+    "Requirements gathering",
   ],
 };
 
@@ -94,11 +50,8 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
-      <head>
-        <link rel="icon" href="/favicon.png" sizes="any" />
-      </head>
-      <body className="font-sans">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body>
         {/* Google Analytics — only loads when env var is set */}
         {GA_ID && (
           <>
@@ -121,7 +74,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
       </body>
     </html>
   );

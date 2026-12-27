@@ -1,0 +1,128 @@
+// Fixed risks only. Anything still open stays out of this public repository.
+export const LEVELS = { low: "Low", medium: "Medium", high: "High" };
+
+export const levelOf = (score) => (score >= 12 ? "high" : score >= 6 ? "medium" : "low");
+
+export const risks = [
+  {
+    id: 1,
+    short: "Unchecked releases",
+    risk: "A change could reach the live system without being checked.",
+    before: [4, 4],
+    after: [2, 4],
+    fix: "A type check, lint, tests and a full build now run on every push, and a deploy waits for them to pass.",
+    evidence: "Automated check history, in place since November 25, 2026",
+    csf: ["PR.PS-06 Secure software development", "ID.IM-02 Improvements from tests"],
+    pipeda: ["7 Safeguards"],
+  },
+  {
+    id: 2,
+    short: "Calls past their limit",
+    risk: "A call could run past its time limit. A three-minute demo ran for four and a half, because the voice provider did not enforce the limit it was given.",
+    before: [4, 3],
+    after: [1, 3],
+    fix: "TakeOrders now ends calls that are over the limit, silent or finished. A call already transferred to a person is never cut off.",
+    evidence: "Fix and automated tests, December 1, 2026",
+    csf: ["DE.CM-06 Monitoring service providers", "RS.MI-01 Containing incidents"],
+    pipeda: [],
+  },
+  {
+    id: 3,
+    short: "Transfer loop",
+    risk: "If a restaurant gave its own forwarded line as the staff number, a transfer would ring back to the assistant in a loop.",
+    before: [3, 4],
+    after: [1, 4],
+    fix: "The form and the server both refuse a staff number that matches the restaurant's line, however it is typed.",
+    evidence: "Validation rule and automated tests, November 25, 2026",
+    csf: ["PR.PS-06 Secure software development"],
+    pipeda: [],
+  },
+  {
+    id: 4,
+    short: "Draft privacy policy",
+    risk: "The privacy policy was still a draft and did not fully describe how caller information was handled.",
+    before: [3, 4],
+    after: [2, 4],
+    fix: "Replaced with a policy that names the service providers, storage outside Canada, how to ask for access, correction or deletion, and how a breach is reported.",
+    evidence: "Published privacy policy, November 26, 2026",
+    csf: ["GV.OC-03 Legal and privacy requirements"],
+    pipeda: ["1 Accountability", "8 Openness"],
+  },
+  {
+    id: 5,
+    short: "Demo line abuse",
+    risk: "Anyone could call the public demo line again and again and run up the cost.",
+    before: [3, 3],
+    after: [2, 2],
+    fix: "Daily limits per caller and in total. Callers over the limit are refused before the assistant picks up. Customer lines are never blocked by this check.",
+    evidence: "Limits added December 1 and tightened December 12, 2026, with automated tests",
+    csf: ["PR.IR-04 Capacity and availability"],
+    pipeda: [],
+  },
+  {
+    id: 6,
+    short: "Open signup",
+    risk: "Anyone could create an account while the product was meant to be a closed pilot.",
+    before: [3, 3],
+    after: [1, 3],
+    fix: "Signup is closed on the server, not just hidden. Accounts are created by an administrator.",
+    evidence: "Server-side check, November 25, 2026",
+    csf: ["PR.AA-01 Managing identities", "PR.AA-05 Managing access"],
+    pipeda: ["7 Safeguards"],
+  },
+  {
+    id: 7,
+    short: "Early activation",
+    risk: "With slower payment methods, service could switch on before the money arrived.",
+    before: [2, 3],
+    after: [1, 3],
+    fix: "Service now starts only after the payment provider confirms the payment succeeded.",
+    evidence: "Fix and automated test, November 25, 2026",
+    csf: ["PR.PS-06 Secure software development"],
+    pipeda: [],
+  },
+  {
+    id: 8,
+    short: "Repeat phone numbers",
+    risk: "Callers were asked for a phone number the system already had from caller ID.",
+    before: [3, 2],
+    after: [1, 2],
+    fix: "The assistant uses caller ID and asks only when the number is hidden.",
+    evidence: "Updated call instructions, November 30, 2026",
+    csf: ["GV.OC-03 Legal and privacy requirements"],
+    pipeda: ["4 Limiting collection"],
+  },
+];
+
+export const inPlace = [
+  {
+    control: "Every database table is closed by default and reachable only through the server.",
+    csf: "Protect",
+    pipeda: "7 Safeguards",
+  },
+  {
+    control: "Orders, printing and accounts each have separate access. The order screen cannot reach billing.",
+    csf: "Protect",
+    pipeda: "7 Safeguards",
+  },
+  {
+    control: "Incoming messages from the voice and payment providers must carry a valid signature.",
+    csf: "Protect",
+    pipeda: "7 Safeguards",
+  },
+  {
+    control: "Card numbers are never stored. Stripe handles them.",
+    csf: "Protect",
+    pipeda: "4 Limiting collection",
+  },
+  {
+    control: "When a restaurant records calls, the greeting says so.",
+    csf: "Govern",
+    pipeda: "3 Consent",
+  },
+  {
+    control: "A monitor looks for failing calls and missed orders and raises an alert.",
+    csf: "Detect",
+    pipeda: "7 Safeguards",
+  },
+];
