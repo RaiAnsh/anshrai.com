@@ -7,7 +7,7 @@ export const site = {
   resume: "/Ansh-Rai-Resume.pdf",
   title: "Ansh Rai | Cybersecurity compliance and IT project coordination",
   description:
-    "Computer Science student at Toronto Metropolitan University looking for work in cybersecurity compliance (GRC, IT risk, IT audit) and IT project coordination. Security+ in progress.",
+    "Computer Science student at Toronto Metropolitan University and IT Operations Intern in healthcare. Case files on cybersecurity compliance and IT project coordination. Security+ in progress.",
 };
 
 export const nav = [

@@ -11,14 +11,14 @@ export default function Home() {
       <main id="main">
         <section className="wrap hero">
           <div className="hero-copy">
-            <h1>I build systems, then I check them.</h1>
+            <h1>Hi, I&apos;m Ansh.</h1>
             <p className="lead">
-              I&apos;m Ansh Rai, a Computer Science student in Toronto. I plan and build real systems, and I
-              know how to control and document them. I&apos;m looking for junior and intern roles in:
+              I study computer science in Toronto and work in healthcare IT as an intern. I also run a web studio
+              and I&apos;m building TakeOrders, an AI phone line for restaurants.
             </p>
             <ul className="goals">
-              <li><strong>Cybersecurity compliance</strong> GRC, IT risk, IT audit and policy</li>
-              <li><strong>IT project coordination</strong> Project coordinator, IT PM and IT operations roles, ideally on security projects</li>
+              <li><strong>Cybersecurity compliance</strong> Checked my own product against NIST CSF 2.0 and PIPEDA. Found and fixed eight risks.</li>
+              <li><strong>IT project coordination</strong> Delivered 15+ websites and web apps without missing a client deadline.</li>
             </ul>
             <div className="actions">
               <a className="btn" href={site.resume} download>Download resume</a>
@@ -113,10 +113,6 @@ export default function Home() {
               Once, a TakeOrders demo call that should have stopped at three minutes ran for four and a half. I had
               given the voice provider a limit and it was not enforced. So I built my own check, tested it, and
               recorded what changed and why.
-            </p>
-            <p>
-              That second half of the job, asking what could go wrong and leaving proof that it was handled, is the
-              work I want to do next.
             </p>
           </div>
         </section>

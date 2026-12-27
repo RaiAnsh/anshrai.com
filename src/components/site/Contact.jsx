@@ -5,11 +5,8 @@ export default function Contact() {
     <footer id="contact" className="contact">
       <div className="wrap contact-in">
         <div>
-          <h2>Hiring for compliance or IT projects?</h2>
-          <p>
-            I&apos;d like to hear about junior and intern roles in GRC, IT risk, IT audit or IT project
-            coordination. Email is the best way to reach me.
-          </p>
+          <h2>Let&apos;s talk.</h2>
+          <p>Email is the best way to reach me.</p>
           <div className="actions">
             <a className="btn btn-light" href={`mailto:${site.email}`}>Email me</a>
             <a className="btn btn-line" href={site.resume} download>Download resume</a>
