@@ -409,7 +409,7 @@ export default function JobMatcher() {
                 <input
                   value={searchTerms}
                   onChange={(e) => { setSearchTerms(e.target.value); lsSet("jm_terms", e.target.value); }}
-                  placeholder="e.g. Software Engineer, Data Analyst"
+                  placeholder="e.g. GRC Analyst, IT Project Coordinator"
                   style={{ ...inputStyle, marginTop: "0.4rem" }}
                 />
               </div>

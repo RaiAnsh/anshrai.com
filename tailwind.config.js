@@ -4,17 +4,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ground:  "#0b0b0e",
-        surface: "#111118",
-        bg:      "#0b0b0e",      // legacy alias
-        card:    "#111118",      // legacy alias
-        fg:      "#ffffff",
-        muted:   "#5a5a6c",
-        accent:  "#2563eb",
+        ground:  "#e6ebef",
+        surface: "#ffffff",
+        bg:      "#e6ebef",      // legacy alias
+        card:    "#ffffff",      // legacy alias
+        fg:      "#14202e",
+        muted:   "#45525f",
+        accent:  "#1d3fbb",
         // legacy aliases
-        gold:    "#2563eb",
-        blue:    "#2563eb",
-        purple:  "#2563eb",
+        gold:    "#1d3fbb",
+        blue:    "#1d3fbb",
+        purple:  "#1d3fbb",
       },
       fontFamily: {
         sans:    ["var(--font-ui)",      "system-ui", "sans-serif"],
